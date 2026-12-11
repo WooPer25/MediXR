@@ -1,0 +1,90 @@
+MediXR (AjnaMed) — Scene Screenshots & Technical Overview
+========================================================
+
+Engine: Unity 6.6 (6000.6.12f1) | Render Pipeline: URP 17.6.0
+Target Platform: AjnaLens Standalone XR Headset (Android + OpenXR + XR Interaction Toolkit 3.7.0 + XR Hands 1.10.0)
+Current Editor Testing: XR Interaction Simulator (mouse & keyboard simulation)
+
+------------------------------------------------------------------------
+SCENE 1: Assets/Scenes/HospitalEntrance.unity (Build Index 0)
+------------------------------------------------------------------------
+
+1. 01_HospitalEntrance_MainView.png
+   - Scene: HospitalEntrance.unity
+   - View: Main XR Camera (Play Mode, initial state)
+   - Description:
+     Clinical hospital entrance lobby featuring glass sliding entrance doors,
+     a centered white medical cross emblem above the entrance transom, reception
+     desk on the left, waiting area plant on the right, and 6 recessed ceiling
+     LED troffer panels with downward spot lighting. Floating upright in front
+     of the player is the curved, rounded-corner, transparent smoked-glass
+     "SELECT LEVEL" XR HUD displaying 3 levels at a time (Levels 01-03) with a
+     vertical scrollbar. The HUD smoothly tracks the user's head movement via
+     XRHeadFollowHUD.cs and curves onto a cylindrical arc via CurvedUIElement.cs.
+
+2. 02_HospitalEntrance_CurvedHUD_Angle.png
+   - Scene: HospitalEntrance.unity
+   - View: 3/4 Angled View (Play Mode)
+   - Description:
+     Side/angled perspective highlighting the 3D cylindrical curvature and
+     9-sliced rounded corners of the floating transparent level selector menu,
+     the reception desk with monitor in the background, and the XR controller
+     ray pointing toward the UI.
+
+3. 03_HospitalEntrance_ScrolledLevels_8_10.png
+   - Scene: HospitalEntrance.unity
+   - View: Main XR Camera (Play Mode, scrolled to bottom)
+   - Description:
+     Shows the ScrollRect scrolled down to the final page of the 10-level list
+     (Levels 08-10: Emergency Burn First Aid, Blood Draw Venipuncture, and Full
+     Surgical Assist Exam), with 3 cards cleanly clipped inside the viewport box
+     at a time and the scrollbar handle moved to the bottom. Selecting Level 01
+     triggers a radial glitch shader transition (XRGlitchTransition.shader)
+     expanding from the SELECT button into Level01_Injection.unity.
+
+------------------------------------------------------------------------
+SCENE 2: Assets/Scenes/Level01_Injection.unity (Build Index 1)
+------------------------------------------------------------------------
+
+4. 04_Level01_TreatmentRoom_MainView.png
+   - Scene: Level01_Injection.unity
+   - View: Main XR Camera (Play Mode, Anatomy X-Ray: OFF)
+   - Description:
+     Clinical treatment room containing 4 recessed ceiling LED troffers, an
+     overhead surgical exam lamp, a medical exam table with pillow and side
+     rail, and a Mayo instrument stand on the right. The NIH Human Reference
+     Atlas Visible Human Male patient (3d-vh-m-skin.glb) lies supine on the
+     exam table. On the left floats the curved transparent "LEVEL 01 -
+     TREATMENT ROOM" console with buttons for "ANATOMY X-RAY: OFF/ON" and
+     "RETURN TO ENTRANCE".
+
+5. 05_Level01_Patient_XRay_Anatomy.png
+   - Scene: Level01_Injection.unity
+   - View: 3/4 Angled View (Play Mode, Anatomy X-Ray: ON)
+   - Description:
+     PatientAnatomyController.cs switched the patient skin mesh to translucent
+     X-Ray material and enabled the nested NIH Human Reference Atlas internal
+     organs aligned inside the body: Heart (3d-vh-m-heart.glb), Liver
+     (3d-vh-m-liver.glb), Lungs (3d-vh-m-lung.glb), and Blood Vasculature
+     (3d-vh-m-blood-vasculature.glb).
+
+6. 06_Level01_MayoTray_Tools_Closeup.png
+   - Scene: Level01_Injection.unity
+   - View: Close-up of Mayo Instrument Stand (Play Mode)
+   - Description:
+     Detailed close-up of the stainless-steel Mayo tray beside the patient,
+     holding the grabbable articulated Syringe_Tool (transparent barrel, liquid
+     fill, sliding plunger assembly, finger flange, needle hub, and needle)
+     and Alcohol_Swab, both configured with Rigidbody and XRGrabInteractable.
+
+------------------------------------------------------------------------
+SCENE 3: Assets/Scenes/SampleScene.unity (Stage 1 Prototype)
+------------------------------------------------------------------------
+
+7. 07_SampleScene_Stage1_GrabTest.png
+   - Scene: SampleScene.unity
+   - View: Main XR Camera (Play Mode)
+   - Description:
+     Initial Stage 1 XR Interaction Toolkit verification scene with XR Origin
+     (XR Rig), XR Interaction Simulator, floor, test table, and a blue
+     grabbable test cube used to verify OpenXR/XRI setup and object grabbing.
